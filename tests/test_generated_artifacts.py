@@ -27,3 +27,20 @@ def test_typed_model_is_generated(project_root):
     assert "class IncidentAnnotation" in text
     assert "CONTRACT_FINGERPRINT" in text
     assert "temperature_sensor" in text
+
+def test_artifact_manifest_excludes_local_migration_reports(project_root):
+    import json
+
+    manifest = json.loads(
+        (project_root / "generated/artifact-manifest.json").read_text()
+    )
+
+    artifact_paths = {
+        artifact["path"]
+        for artifact in manifest["artifacts"]
+    }
+
+    assert not any(
+        path.startswith("generated/migration/")
+        for path in artifact_paths
+    )
