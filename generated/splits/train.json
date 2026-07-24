@@ -1,0 +1,154 @@
+[
+  {
+    "abstain": false,
+    "component": "temperature_sensor",
+    "confidence": 0.97,
+    "evidence": [
+      "temperature sensor TS-101 read 8 C above the calibrated handheld reference",
+      "across three stable checkpoints"
+    ],
+    "failure_mode": "calibration_drift",
+    "incident_id": "INC-0001",
+    "probable_cause": "instrument_calibration_drift",
+    "recommended_action": "Remove TS-101 from control duty and perform a documented multi-point recalibration.",
+    "report": "During the morning verification, temperature sensor TS-101 read 8 C above the calibrated handheld reference across three stable checkpoints. Wiring inspection found no looseness or damage.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-TEMP-CAL-REF-01",
+    "severity": "medium",
+    "urgency": "within_24_hours"
+  },
+  {
+    "abstain": false,
+    "component": "temperature_sensor",
+    "confidence": 0.93,
+    "evidence": [
+      "gradually shifted high over six weekly checks",
+      "moving from 1 C to 6 C above the certified reference"
+    ],
+    "failure_mode": "calibration_drift",
+    "incident_id": "INC-0002",
+    "probable_cause": "thermal_aging",
+    "recommended_action": "Schedule recalibration and evaluate replacement if the offset returns after calibration.",
+    "report": "Oven temperature sensor TS-204 has gradually shifted high over six weekly checks, moving from 1 C to 6 C above the certified reference while the process remained stable.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-TEMP-CAL-AGING-02",
+    "severity": "low",
+    "urgency": "routine"
+  },
+  {
+    "abstain": false,
+    "component": "temperature_sensor",
+    "confidence": 0.78,
+    "evidence": [
+      "reads 5 C below two independent reference probes",
+      "report contains no calibration history or installation measurements"
+    ],
+    "failure_mode": "calibration_drift",
+    "incident_id": "INC-0003",
+    "probable_cause": "unknown",
+    "recommended_action": "Verify installation, wiring, and calibration records before assigning a specific cause.",
+    "report": "Temperature sensor TS-311 reads 5 C below two independent reference probes. The sensor was replaced last month, and the report contains no calibration history or installation measurements.",
+    "requires_human_review": true,
+    "review_notes": "The offset is established, but the report does not distinguish reference, installation, or instrument causes.",
+    "scenario_family_id": "SF-TEMP-CAL-UNKNOWN-03",
+    "severity": "medium",
+    "urgency": "within_24_hours"
+  },
+  {
+    "abstain": false,
+    "component": "temperature_sensor",
+    "confidence": 0.98,
+    "evidence": [
+      "dropped to no-data for two to five seconds whenever the cabinet door was moved",
+      "Reseating the terminal connector temporarily restored a stable signal"
+    ],
+    "failure_mode": "intermittent_signal",
+    "incident_id": "INC-0004",
+    "probable_cause": "loose_signal_connector",
+    "recommended_action": "Isolate the channel, replace or secure the connector, and perform a movement test before return to service.",
+    "report": "Temperature sensor TS-118 dropped to no-data for two to five seconds whenever the cabinet door was moved. Reseating the terminal connector temporarily restored a stable signal.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-TEMP-INT-CONN-01",
+    "severity": "high",
+    "urgency": "within_24_hours"
+  },
+  {
+    "abstain": false,
+    "component": "temperature_sensor",
+    "confidence": 0.99,
+    "evidence": [
+      "alternated between valid readings and open-circuit alarms",
+      "Moisture droplets were visible inside the junction-box window"
+    ],
+    "failure_mode": "intermittent_signal",
+    "incident_id": "INC-0006",
+    "probable_cause": "moisture_intrusion",
+    "recommended_action": "Remove the channel from automatic control, dry and reseal the junction box, and test insulation before reuse.",
+    "report": "After washdown, temperature sensor TS-509 alternated between valid readings and open-circuit alarms. Moisture droplets were visible inside the junction-box window.",
+    "requires_human_review": true,
+    "review_notes": "Critical control-channel interruption requires an authorized engineer to approve return to service.",
+    "scenario_family_id": "SF-TEMP-INT-MOIST-03",
+    "severity": "critical",
+    "urgency": "immediate"
+  },
+  {
+    "abstain": false,
+    "component": "pressure_sensor",
+    "confidence": 0.98,
+    "evidence": [
+      "pressure sensor PS-101 continued to report 14 psi",
+      "Repeating the zero check produced the same reading"
+    ],
+    "failure_mode": "offset_drift",
+    "incident_id": "INC-0007",
+    "probable_cause": "zero_reference_shift",
+    "recommended_action": "Remove PS-101 from service and perform a documented zero and span calibration.",
+    "report": "With the impulse line vented to atmosphere, pressure sensor PS-101 continued to report 14 psi. Repeating the zero check produced the same reading.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-PRESS-OFF-ZERO-01",
+    "severity": "medium",
+    "urgency": "within_24_hours"
+  },
+  {
+    "abstain": false,
+    "component": "pressure_sensor",
+    "confidence": 0.96,
+    "evidence": [
+      "reports 12 psi above the test manifold at every calibration point",
+      "records a zero adjustment but no completed span check"
+    ],
+    "failure_mode": "offset_drift",
+    "incident_id": "INC-0009",
+    "probable_cause": "calibration_error",
+    "recommended_action": "Repeat the full zero and span procedure and review the maintenance calibration record.",
+    "report": "Following maintenance, pressure sensor PS-305 reports 12 psi above the test manifold at every calibration point. The work order records a zero adjustment but no completed span check.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-PRESS-OFF-CAL-03",
+    "severity": "medium",
+    "urgency": "within_24_hours"
+  },
+  {
+    "abstain": false,
+    "component": "pressure_sensor",
+    "confidence": 0.99,
+    "evidence": [
+      "has supply voltage at its terminals but produces no current-loop output",
+      "known-good simulator confirms the control-system input channel is operational"
+    ],
+    "failure_mode": "signal_loss",
+    "incident_id": "INC-0011",
+    "probable_cause": "failed_transmitter",
+    "recommended_action": "Transfer control to the approved backup measurement and replace the failed transmitter.",
+    "report": "Pressure transmitter PS-512 has supply voltage at its terminals but produces no current-loop output. A known-good simulator confirms the control-system input channel is operational.",
+    "requires_human_review": true,
+    "review_notes": "Critical loss of pressure feedback requires supervised restoration and functional proof testing.",
+    "scenario_family_id": "SF-PRESS-LOSS-TX-02",
+    "severity": "critical",
+    "urgency": "immediate"
+  }
+]

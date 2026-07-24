@@ -1,0 +1,34 @@
+{
+  "corpus_spec_fingerprint": "f73d7679ff01cb3462ecf5570b4989a9fc97d41a0e2feca7bac60483135ebd67",
+  "corpus_version": "1.0.0",
+  "documents": [
+    {
+      "component": "pressure_sensor",
+      "failure_mode": "offset_drift",
+      "path": "corpus/pressure_sensor/offset_drift.md",
+      "sha256": "80ceb3ff7115831728b3de58a2955671dcba4f810a0d9a6eeb80488680e3121f",
+      "status": "needs_human_review"
+    },
+    {
+      "component": "pressure_sensor",
+      "failure_mode": "signal_loss",
+      "path": "corpus/pressure_sensor/signal_loss.md",
+      "sha256": "66e634b10663a6709b51eec5f8983663133caaafd3c34b1162576c1cb7f4b587",
+      "status": "needs_human_review"
+    },
+    {
+      "component": "temperature_sensor",
+      "failure_mode": "calibration_drift",
+      "path": "corpus/temperature_sensor/calibration_drift.md",
+      "sha256": "8f42e6af49c837594fb80a17cd1c4a538476f86f3293ad5ca91f18d3529a8c8f",
+      "status": "approved"
+    },
+    {
+      "component": "temperature_sensor",
+      "failure_mode": "intermittent_signal",
+      "path": "corpus/temperature_sensor/intermittent_signal.md",
+      "sha256": "95187f2934be1f13fd0f4602bdfdf3acd6630976035880950f9b7d057bf092e6",
+      "status": "needs_human_review"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "contract_fingerprint": "76c8d3f26fbcdb85037a38ede9019bb9df02b1c47646bb366e26b868b2497a22",
+  "expected_model_output": {
+    "abstain": false,
+    "component": "pressure_sensor",
+    "confidence": 0.98,
+    "evidence": [
+      "lost telemetry during a salt-spray exposure",
+      "Green corrosion and wet residue were found on the connector pins"
+    ],
+    "failure_mode": "signal_loss",
+    "probable_cause": "connector_corrosion",
+    "recommended_action": "Replace the connector, correct environmental sealing, and perform insulation and loop tests.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-PRESS-LOSS-CORR-03",
+    "severity": "high",
+    "urgency": "within_24_hours"
+  },
+  "input": {
+    "incident_id": "INC-0012",
+    "report": "Pressure sensor PS-618 lost telemetry during a salt-spray exposure. Green corrosion and wet residue were found on the connector pins when the plug was opened."
+  }
+}

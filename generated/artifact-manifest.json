@@ -1,0 +1,167 @@
+{
+  "artifacts": [
+    {
+      "bytes": 531,
+      "path": "generated/change-impact-report.json",
+      "sha256": "95a6422bcda62de021a9885572489cc95a976bd77074d90f17d0e8765e9caf34"
+    },
+    {
+      "bytes": 388,
+      "path": "generated/change-impact-report.md",
+      "sha256": "45c61e1011c52a2a664b95cd7af8eb282c04e292e2850d24ca949f1e794c6116"
+    },
+    {
+      "bytes": 657,
+      "path": "generated/compatibility-manifest.json",
+      "sha256": "901691dac3d0727fc651423238978562fb8f5303b968bf86f04c835dd41e725b"
+    },
+    {
+      "bytes": 1238,
+      "path": "generated/corpus-manifest.json",
+      "sha256": "69bb8bceb84e1562ed84af3328383fccd23633a7f47b2c07adb522a82cd16cc5"
+    },
+    {
+      "bytes": 1532,
+      "path": "generated/coverage-report.json",
+      "sha256": "66f7989aa658dccc9603e47626067cd9a49b62f2fd474417664a9ed21b5ae169"
+    },
+    {
+      "bytes": 1082,
+      "path": "generated/dataset-requirements.json",
+      "sha256": "a0cfcadbebeb650a51a828447991e4f74d15b8091222b7c7d4c96ca7aab03fe6"
+    },
+    {
+      "bytes": 171,
+      "path": "generated/diversity-report.json",
+      "sha256": "d9306e58ecefd2251a657c3bfe17f4201d467988029978c6c807e8acdc78fc2f"
+    },
+    {
+      "bytes": 996,
+      "path": "generated/evaluation-fixtures/INC-0001.json",
+      "sha256": "e094362d3dc873f2ef7b9c25257346d1eff01ca79a789645e1255dd8acc9e06f"
+    },
+    {
+      "bytes": 950,
+      "path": "generated/evaluation-fixtures/INC-0002.json",
+      "sha256": "960ac9a97eb27b19f6e5295714df44cade3a47a262ebd5d312fb32b3e040415b"
+    },
+    {
+      "bytes": 1099,
+      "path": "generated/evaluation-fixtures/INC-0003.json",
+      "sha256": "89be5399fb31d99fee4e3d8dd8a02d2462a371a2521c979e1d482936ae054330"
+    },
+    {
+      "bytes": 1045,
+      "path": "generated/evaluation-fixtures/INC-0004.json",
+      "sha256": "4b78ba16d86ae733f974e469f49a989fdae3eb14d27ef2620b7079d3630da683"
+    },
+    {
+      "bytes": 1010,
+      "path": "generated/evaluation-fixtures/INC-0005.json",
+      "sha256": "9beeded661cc36d791ef66c973bf5d7ff9f0071ce1b2db9f273afc10b986b5fc"
+    },
+    {
+      "bytes": 1096,
+      "path": "generated/evaluation-fixtures/INC-0006.json",
+      "sha256": "0da42ab6f586859c3bae29f5237e870a9821cc4022e6c7a0d24644668ac5981b"
+    },
+    {
+      "bytes": 929,
+      "path": "generated/evaluation-fixtures/INC-0007.json",
+      "sha256": "c7393ecb847ec3136360c1778e0926e4b04edd34485d3975e44f5a3662ba66cc"
+    },
+    {
+      "bytes": 981,
+      "path": "generated/evaluation-fixtures/INC-0008.json",
+      "sha256": "41bea28aa318346e19af22190816093972a809b92e493f3a6b33be7ddb089791"
+    },
+    {
+      "bytes": 988,
+      "path": "generated/evaluation-fixtures/INC-0009.json",
+      "sha256": "71c91c4f332a8f2453d6bc11f4dda2a0fbdf46248e3cd6bb6dec27b16fc08144"
+    },
+    {
+      "bytes": 992,
+      "path": "generated/evaluation-fixtures/INC-0010.json",
+      "sha256": "89ed34aa67ccc81535c08a16486825444226d1472a7f1a6009bae76c8ca9f04a"
+    },
+    {
+      "bytes": 1107,
+      "path": "generated/evaluation-fixtures/INC-0011.json",
+      "sha256": "ccc452ccb49d2b3df16ef5be92707b36001ca4a1c9fa47238120763374d28db7"
+    },
+    {
+      "bytes": 960,
+      "path": "generated/evaluation-fixtures/INC-0012.json",
+      "sha256": "e1e84152b5df68fdc67883065d1032196fd3e6c04498c799adc85237d7fa558e"
+    },
+    {
+      "bytes": 7524,
+      "path": "generated/incident.schema.json",
+      "sha256": "69555460eafeeb614f15178127708547aa5a36c36268f711d6e5b5782bed7ede"
+    },
+    {
+      "bytes": 1785,
+      "path": "generated/prompt-taxonomy.md",
+      "sha256": "9f40d02ada87d8a918608e7018863d50468146ed76d75d85cd8dea78e30f0148"
+    },
+    {
+      "bytes": 1445,
+      "path": "generated/scenario-reports/pressure_sensor/offset_drift.md",
+      "sha256": "e080c404c8105f3e45f75fc5bdf019c95d090d8c8bb31d90f0eb6585454e2664"
+    },
+    {
+      "bytes": 1480,
+      "path": "generated/scenario-reports/pressure_sensor/signal_loss.md",
+      "sha256": "f389bc12573ace2b2cf71f23d24cdd6c0d570d567ed71149cb8ff01061ae2f5f"
+    },
+    {
+      "bytes": 1471,
+      "path": "generated/scenario-reports/temperature_sensor/calibration_drift.md",
+      "sha256": "48920f51368096c2505ead7568696e3202cd9b65d735a829d38c33e2f91a98f4"
+    },
+    {
+      "bytes": 1526,
+      "path": "generated/scenario-reports/temperature_sensor/intermittent_signal.md",
+      "sha256": "761fa7d1f647ec7127e6336c0a5ca57b3601f89891d675df079abc6db2c57e75"
+    },
+    {
+      "bytes": 1677,
+      "path": "generated/splits/held_out_test.json",
+      "sha256": "2eee8e32a6b74f6bfcae6f646d48af4bae3ba543848fa5f36e2825f94671a50f"
+    },
+    {
+      "bytes": 692,
+      "path": "generated/splits/split-manifest.json",
+      "sha256": "6f643641666be57e37c6e56495d825852584120df9f8b386c75d809778c005b9"
+    },
+    {
+      "bytes": 7101,
+      "path": "generated/splits/train.json",
+      "sha256": "aae2e9735e692d390472fc272a917ceb4bea62fe4a79432aee53145179b87831"
+    },
+    {
+      "bytes": 1716,
+      "path": "generated/splits/validation.json",
+      "sha256": "9f4eed103b0b4b3e5113707caa0cba378c4d1c6a83da8fab1abd97b1cc0f1948"
+    },
+    {
+      "bytes": 1492,
+      "path": "generated/state/spec-snapshot.json",
+      "sha256": "77f0b1c75e577fbf142b16657d1c2e0697b631c454aed71358e3bb0f43557da8"
+    },
+    {
+      "bytes": 2193,
+      "path": "generated/taxonomy.json",
+      "sha256": "05580e8979fbfd7527902bb27d26edf44ea5bc4b80074f54cc4a40980da207a0"
+    }
+  ],
+  "spec_fingerprints": {
+    "contract": "76c8d3f26fbcdb85037a38ede9019bb9df02b1c47646bb366e26b868b2497a22",
+    "corpus": "f73d7679ff01cb3462ecf5570b4989a9fc97d41a0e2feca7bac60483135ebd67",
+    "dataset": "cb100bbe36d47b588d974bf6b0c77a14ecc718623a41ddf4d1251d13cda44e6c",
+    "system": "635fdf49bafaf2d3cfeb16c177892ab7da8e9a3dec6227095fdee24aae4ce998",
+    "taxonomy": "bf58dfdfdcf3fef4dc337b322ede4b15ecdb3df25894d853d5f9daaf71cf6a25",
+    "versions": "27a83ee179dacb50c35d50960bf250f8ad547bae1436692fb45fcd8f046162d7"
+  }
+}

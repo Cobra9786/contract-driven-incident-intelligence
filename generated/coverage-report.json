@@ -1,0 +1,54 @@
+{
+  "errors": [],
+  "matrix": [
+    {
+      "actual_independent_scenarios": 3,
+      "actual_variants_by_family": {
+        "SF-TEMP-CAL-AGING-02": 1,
+        "SF-TEMP-CAL-REF-01": 1,
+        "SF-TEMP-CAL-UNKNOWN-03": 1
+      },
+      "component": "temperature_sensor",
+      "failure_mode": "calibration_drift",
+      "required_independent_scenarios": 3,
+      "required_variants_per_scenario": 1
+    },
+    {
+      "actual_independent_scenarios": 3,
+      "actual_variants_by_family": {
+        "SF-TEMP-INT-CABLE-02": 1,
+        "SF-TEMP-INT-CONN-01": 1,
+        "SF-TEMP-INT-MOIST-03": 1
+      },
+      "component": "temperature_sensor",
+      "failure_mode": "intermittent_signal",
+      "required_independent_scenarios": 3,
+      "required_variants_per_scenario": 1
+    },
+    {
+      "actual_independent_scenarios": 3,
+      "actual_variants_by_family": {
+        "SF-PRESS-OFF-CAL-03": 1,
+        "SF-PRESS-OFF-DIAPH-02": 1,
+        "SF-PRESS-OFF-ZERO-01": 1
+      },
+      "component": "pressure_sensor",
+      "failure_mode": "offset_drift",
+      "required_independent_scenarios": 3,
+      "required_variants_per_scenario": 1
+    },
+    {
+      "actual_independent_scenarios": 3,
+      "actual_variants_by_family": {
+        "SF-PRESS-LOSS-CORR-03": 1,
+        "SF-PRESS-LOSS-OPEN-01": 1,
+        "SF-PRESS-LOSS-TX-02": 1
+      },
+      "component": "pressure_sensor",
+      "failure_mode": "signal_loss",
+      "required_independent_scenarios": 3,
+      "required_variants_per_scenario": 1
+    }
+  ],
+  "passed": true
+}

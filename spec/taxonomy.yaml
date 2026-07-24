@@ -1,0 +1,48 @@
+taxonomy_version: 2.0.0
+
+components:
+  temperature_sensor:
+    description: Measures process or equipment temperature.
+    failure_modes:
+      calibration_drift:
+        description: Sensor output has a stable offset from a trusted reference.
+        probable_causes:
+          - instrument_calibration_drift
+          - reference_offset
+          - thermal_aging
+        allowed_severities: [low, medium, high]
+      intermittent_signal:
+        description: Sensor output drops, spikes, or reconnects unpredictably.
+        probable_causes:
+          - loose_signal_connector
+          - damaged_signal_cable
+          - moisture_intrusion
+        allowed_severities: [medium, high, critical]
+
+  pressure_sensor:
+    description: Measures fluid or gas pressure.
+    failure_modes:
+      offset_drift:
+        description: Pressure output has a persistent zero or span offset.
+        probable_causes:
+          - zero_reference_shift
+          - diaphragm_fatigue
+          - calibration_error
+        allowed_severities: [low, medium, high]
+      signal_loss:
+        description: Pressure telemetry is absent or unusable.
+        probable_causes:
+          - open_signal_circuit
+          - failed_transmitter
+          - connector_corrosion
+        allowed_severities: [medium, high, critical]
+
+severity:
+  values: [low, medium, high, critical]
+
+urgency:
+  values: [routine, within_24_hours, immediate]
+
+reserved_values:
+  probable_cause:
+    - unknown

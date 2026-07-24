@@ -1,0 +1,23 @@
+{
+  "contract_fingerprint": "76c8d3f26fbcdb85037a38ede9019bb9df02b1c47646bb366e26b868b2497a22",
+  "runtime": {
+    "injected_fields": [
+      "incident_id",
+      "report"
+    ],
+    "prediction_format": "json_object",
+    "reject_unknown_fields": true
+  },
+  "schema_sha256": "69555460eafeeb614f15178127708547aa5a36c36268f711d6e5b5782bed7ede",
+  "taxonomy_fingerprint": "bf58dfdfdcf3fef4dc337b322ede4b15ecdb3df25894d853d5f9daaf71cf6a25",
+  "versions": {
+    "annotation_contract": "2.0.0",
+    "api": "1.0.0",
+    "corpus": "1.0.0",
+    "dataset": "2.0.0",
+    "parser": "1.0.0",
+    "prompt": "1.0.0",
+    "system": "2.0.0",
+    "taxonomy": "2.0.0"
+  }
+}

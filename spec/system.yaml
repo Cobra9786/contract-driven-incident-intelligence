@@ -1,0 +1,37 @@
+project:
+  id: cdii
+  name: Contract-Driven Incident Intelligence
+  architecture_version: 2.0.0
+
+principle: >-
+  Nothing important is independently hand-maintained when it can be
+  generated or validated from a canonical specification.
+
+canonical_sources:
+  taxonomy: spec/taxonomy.yaml
+  annotation_contract: spec/annotation-contract.yaml
+  dataset_plan: spec/dataset-plan.yaml
+  versions: spec/versions.yaml
+  corpus_requirements: spec/corpus-requirements.yaml
+
+authored_sources:
+  incidents: ground_truth/incidents.json
+  corpus_root: corpus
+  prompt_policy: prompts/system-instructions.md
+
+generated_root: generated
+
+runtime:
+  injected_fields:
+    - incident_id
+    - report
+  prediction_format: json_object
+  reject_unknown_fields: true
+
+policies:
+  overwrite_authored_content: false
+  fail_on_missing_dataset_coverage: true
+  fail_on_cross_split_family_leakage: true
+  fail_on_exact_duplicate_reports: true
+  near_duplicate_is_error: true
+  require_evidence_from_report: true

@@ -1,0 +1,24 @@
+{
+  "contract_fingerprint": "76c8d3f26fbcdb85037a38ede9019bb9df02b1c47646bb366e26b868b2497a22",
+  "expected_model_output": {
+    "abstain": false,
+    "component": "temperature_sensor",
+    "confidence": 0.99,
+    "evidence": [
+      "alternated between valid readings and open-circuit alarms",
+      "Moisture droplets were visible inside the junction-box window"
+    ],
+    "failure_mode": "intermittent_signal",
+    "probable_cause": "moisture_intrusion",
+    "recommended_action": "Remove the channel from automatic control, dry and reseal the junction box, and test insulation before reuse.",
+    "requires_human_review": true,
+    "review_notes": "Critical control-channel interruption requires an authorized engineer to approve return to service.",
+    "scenario_family_id": "SF-TEMP-INT-MOIST-03",
+    "severity": "critical",
+    "urgency": "immediate"
+  },
+  "input": {
+    "incident_id": "INC-0006",
+    "report": "After washdown, temperature sensor TS-509 alternated between valid readings and open-circuit alarms. Moisture droplets were visible inside the junction-box window."
+  }
+}

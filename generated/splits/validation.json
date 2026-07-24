@@ -1,0 +1,40 @@
+[
+  {
+    "abstain": false,
+    "component": "temperature_sensor",
+    "confidence": 0.96,
+    "evidence": [
+      "sharp one-sample spikes during pump vibration",
+      "abrasion through the outer jacket of the sensor cable near the support clamp"
+    ],
+    "failure_mode": "intermittent_signal",
+    "incident_id": "INC-0005",
+    "probable_cause": "damaged_signal_cable",
+    "recommended_action": "Replace the damaged cable, correct the clamp support, and verify signal integrity under vibration.",
+    "report": "The reactor temperature trace shows sharp one-sample spikes during pump vibration. Inspection found abrasion through the outer jacket of the sensor cable near the support clamp.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-TEMP-INT-CABLE-02",
+    "severity": "high",
+    "urgency": "within_24_hours"
+  },
+  {
+    "abstain": false,
+    "component": "pressure_sensor",
+    "confidence": 0.91,
+    "evidence": [
+      "increasingly low above 180 psi",
+      "exceeded its rated pressure cycle count and fails the upper-span verification"
+    ],
+    "failure_mode": "offset_drift",
+    "incident_id": "INC-0008",
+    "probable_cause": "diaphragm_fatigue",
+    "recommended_action": "Replace the transmitter and inspect the process for pressure cycling beyond the design envelope.",
+    "report": "Pressure sensor PS-220 reads correctly near zero but increasingly low above 180 psi. The unit has exceeded its rated pressure cycle count and fails the upper-span verification.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-PRESS-OFF-DIAPH-02",
+    "severity": "high",
+    "urgency": "within_24_hours"
+  }
+]

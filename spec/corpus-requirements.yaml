@@ -1,0 +1,23 @@
+corpus_version: 1.0.0
+
+required_documents:
+  template: "corpus/{component}/{failure_mode}.md"
+  one_per_component_failure_mode: true
+
+required_frontmatter:
+  - component
+  - failure_mode
+  - status
+  - document_type
+
+allowed_status:
+  - approved
+  - needs_human_review
+
+required_sections:
+  - Diagnostic Guidance
+  - Retrieval Guidance
+  - Operational Recommendations
+  - Safety Constraints
+
+document_type: incident_diagnostic_guidance

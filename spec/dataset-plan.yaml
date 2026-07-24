@@ -1,0 +1,32 @@
+dataset_version: 2.0.0
+
+coverage:
+  temperature_sensor:
+    calibration_drift:
+      independent_scenarios: 3
+      narrative_variants_per_scenario: 1
+    intermittent_signal:
+      independent_scenarios: 3
+      narrative_variants_per_scenario: 1
+
+  pressure_sensor:
+    offset_drift:
+      independent_scenarios: 3
+      narrative_variants_per_scenario: 1
+    signal_loss:
+      independent_scenarios: 3
+      narrative_variants_per_scenario: 1
+
+split_policy:
+  unit: scenario_family
+  seed: cdii-v2
+  train: 0.70
+  validation: 0.15
+  held_out_test: 0.15
+  prohibit_family_leakage: true
+
+diversity_policy:
+  exact_duplicate_normalization: lowercase_alphanumeric_tokens
+  near_duplicate_metric: token_jaccard
+  near_duplicate_threshold: 0.82
+  minimum_report_tokens: 10

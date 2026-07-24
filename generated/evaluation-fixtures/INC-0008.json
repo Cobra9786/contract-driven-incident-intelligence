@@ -1,0 +1,24 @@
+{
+  "contract_fingerprint": "76c8d3f26fbcdb85037a38ede9019bb9df02b1c47646bb366e26b868b2497a22",
+  "expected_model_output": {
+    "abstain": false,
+    "component": "pressure_sensor",
+    "confidence": 0.91,
+    "evidence": [
+      "increasingly low above 180 psi",
+      "exceeded its rated pressure cycle count and fails the upper-span verification"
+    ],
+    "failure_mode": "offset_drift",
+    "probable_cause": "diaphragm_fatigue",
+    "recommended_action": "Replace the transmitter and inspect the process for pressure cycling beyond the design envelope.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-PRESS-OFF-DIAPH-02",
+    "severity": "high",
+    "urgency": "within_24_hours"
+  },
+  "input": {
+    "incident_id": "INC-0008",
+    "report": "Pressure sensor PS-220 reads correctly near zero but increasingly low above 180 psi. The unit has exceeded its rated pressure cycle count and fails the upper-span verification."
+  }
+}

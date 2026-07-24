@@ -1,0 +1,375 @@
+{
+  "$id": "https://example.invalid/cdii/incident.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "temperature_sensor"
+          }
+        },
+        "required": [
+          "component"
+        ]
+      },
+      "then": {
+        "properties": {
+          "failure_mode": {
+            "enum": [
+              "calibration_drift",
+              "intermittent_signal"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "temperature_sensor"
+          },
+          "failure_mode": {
+            "const": "calibration_drift"
+          }
+        },
+        "required": [
+          "component",
+          "failure_mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "probable_cause": {
+            "enum": [
+              "instrument_calibration_drift",
+              "reference_offset",
+              "thermal_aging",
+              "unknown"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "temperature_sensor"
+          },
+          "failure_mode": {
+            "const": "intermittent_signal"
+          }
+        },
+        "required": [
+          "component",
+          "failure_mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "probable_cause": {
+            "enum": [
+              "damaged_signal_cable",
+              "loose_signal_connector",
+              "moisture_intrusion",
+              "unknown"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "medium",
+              "high",
+              "critical"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "pressure_sensor"
+          }
+        },
+        "required": [
+          "component"
+        ]
+      },
+      "then": {
+        "properties": {
+          "failure_mode": {
+            "enum": [
+              "offset_drift",
+              "signal_loss"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "pressure_sensor"
+          },
+          "failure_mode": {
+            "const": "offset_drift"
+          }
+        },
+        "required": [
+          "component",
+          "failure_mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "probable_cause": {
+            "enum": [
+              "calibration_error",
+              "diaphragm_fatigue",
+              "unknown",
+              "zero_reference_shift"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "pressure_sensor"
+          },
+          "failure_mode": {
+            "const": "signal_loss"
+          }
+        },
+        "required": [
+          "component",
+          "failure_mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "probable_cause": {
+            "enum": [
+              "connector_corrosion",
+              "failed_transmitter",
+              "open_signal_circuit",
+              "unknown"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "medium",
+              "high",
+              "critical"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "severity": {
+            "const": "critical"
+          }
+        },
+        "required": [
+          "severity"
+        ]
+      },
+      "then": {
+        "properties": {
+          "urgency": {
+            "const": "immediate"
+          }
+        },
+        "required": [
+          "urgency"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "probable_cause": {
+            "const": "unknown"
+          }
+        },
+        "required": [
+          "probable_cause"
+        ]
+      },
+      "then": {
+        "properties": {
+          "requires_human_review": {
+            "const": true
+          }
+        },
+        "required": [
+          "requires_human_review"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "abstain": {
+            "const": true
+          }
+        },
+        "required": [
+          "abstain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "requires_human_review": {
+            "const": true
+          },
+          "review_notes": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "requires_human_review",
+          "review_notes"
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "abstain": {
+      "type": "boolean"
+    },
+    "component": {
+      "enum": [
+        "pressure_sensor",
+        "temperature_sensor"
+      ],
+      "type": "string"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "type": "number"
+    },
+    "evidence": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "failure_mode": {
+      "enum": [
+        "calibration_drift",
+        "intermittent_signal",
+        "offset_drift",
+        "signal_loss"
+      ],
+      "type": "string"
+    },
+    "incident_id": {
+      "pattern": "^INC-[0-9]{4}$",
+      "type": "string"
+    },
+    "probable_cause": {
+      "enum": [
+        "calibration_error",
+        "connector_corrosion",
+        "damaged_signal_cable",
+        "diaphragm_fatigue",
+        "failed_transmitter",
+        "instrument_calibration_drift",
+        "loose_signal_connector",
+        "moisture_intrusion",
+        "open_signal_circuit",
+        "reference_offset",
+        "thermal_aging",
+        "unknown",
+        "zero_reference_shift"
+      ],
+      "type": "string"
+    },
+    "recommended_action": {
+      "minLength": 10,
+      "type": "string"
+    },
+    "report": {
+      "minLength": 40,
+      "type": "string"
+    },
+    "requires_human_review": {
+      "type": "boolean"
+    },
+    "review_notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scenario_family_id": {
+      "pattern": "^SF-[A-Z0-9-]+$",
+      "type": "string"
+    },
+    "severity": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "type": "string"
+    },
+    "urgency": {
+      "enum": [
+        "routine",
+        "within_24_hours",
+        "immediate"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "incident_id",
+    "scenario_family_id",
+    "report",
+    "component",
+    "failure_mode",
+    "severity",
+    "urgency",
+    "probable_cause",
+    "evidence",
+    "recommended_action",
+    "confidence",
+    "abstain",
+    "requires_human_review"
+  ],
+  "title": "Incident Annotation Contract",
+  "type": "object",
+  "x-contract-fingerprint": "76c8d3f26fbcdb85037a38ede9019bb9df02b1c47646bb366e26b868b2497a22",
+  "x-contract-version": "2.0.0",
+  "x-taxonomy-fingerprint": "bf58dfdfdcf3fef4dc337b322ede4b15ecdb3df25894d853d5f9daaf71cf6a25"
+}

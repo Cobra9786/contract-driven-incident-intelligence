@@ -1,0 +1,52 @@
+{
+  "dataset_coverage": {
+    "pressure_sensor": {
+      "offset_drift": {
+        "independent_scenarios": 3,
+        "narrative_variants_per_scenario": 1
+      },
+      "signal_loss": {
+        "independent_scenarios": 3,
+        "narrative_variants_per_scenario": 1
+      }
+    },
+    "temperature_sensor": {
+      "calibration_drift": {
+        "independent_scenarios": 3,
+        "narrative_variants_per_scenario": 1
+      },
+      "intermittent_signal": {
+        "independent_scenarios": 3,
+        "narrative_variants_per_scenario": 1
+      }
+    }
+  },
+  "spec_fingerprints": {
+    "contract": "76c8d3f26fbcdb85037a38ede9019bb9df02b1c47646bb366e26b868b2497a22",
+    "corpus": "f73d7679ff01cb3462ecf5570b4989a9fc97d41a0e2feca7bac60483135ebd67",
+    "dataset": "cb100bbe36d47b588d974bf6b0c77a14ecc718623a41ddf4d1251d13cda44e6c",
+    "system": "635fdf49bafaf2d3cfeb16c177892ab7da8e9a3dec6227095fdee24aae4ce998",
+    "taxonomy": "bf58dfdfdcf3fef4dc337b322ede4b15ecdb3df25894d853d5f9daaf71cf6a25",
+    "versions": "27a83ee179dacb50c35d50960bf250f8ad547bae1436692fb45fcd8f046162d7"
+  },
+  "taxonomy": {
+    "pressure_sensor": [
+      "offset_drift",
+      "signal_loss"
+    ],
+    "temperature_sensor": [
+      "calibration_drift",
+      "intermittent_signal"
+    ]
+  },
+  "versions": {
+    "annotation_contract": "2.0.0",
+    "api": "1.0.0",
+    "corpus": "1.0.0",
+    "dataset": "2.0.0",
+    "parser": "1.0.0",
+    "prompt": "1.0.0",
+    "system": "2.0.0",
+    "taxonomy": "2.0.0"
+  }
+}

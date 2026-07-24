@@ -1,0 +1,24 @@
+{
+  "contract_fingerprint": "76c8d3f26fbcdb85037a38ede9019bb9df02b1c47646bb366e26b868b2497a22",
+  "expected_model_output": {
+    "abstain": false,
+    "component": "pressure_sensor",
+    "confidence": 0.99,
+    "evidence": [
+      "has supply voltage at its terminals but produces no current-loop output",
+      "known-good simulator confirms the control-system input channel is operational"
+    ],
+    "failure_mode": "signal_loss",
+    "probable_cause": "failed_transmitter",
+    "recommended_action": "Transfer control to the approved backup measurement and replace the failed transmitter.",
+    "requires_human_review": true,
+    "review_notes": "Critical loss of pressure feedback requires supervised restoration and functional proof testing.",
+    "scenario_family_id": "SF-PRESS-LOSS-TX-02",
+    "severity": "critical",
+    "urgency": "immediate"
+  },
+  "input": {
+    "incident_id": "INC-0011",
+    "report": "Pressure transmitter PS-512 has supply voltage at its terminals but produces no current-loop output. A known-good simulator confirms the control-system input channel is operational."
+  }
+}

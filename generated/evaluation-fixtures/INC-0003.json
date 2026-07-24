@@ -1,0 +1,24 @@
+{
+  "contract_fingerprint": "76c8d3f26fbcdb85037a38ede9019bb9df02b1c47646bb366e26b868b2497a22",
+  "expected_model_output": {
+    "abstain": false,
+    "component": "temperature_sensor",
+    "confidence": 0.78,
+    "evidence": [
+      "reads 5 C below two independent reference probes",
+      "report contains no calibration history or installation measurements"
+    ],
+    "failure_mode": "calibration_drift",
+    "probable_cause": "unknown",
+    "recommended_action": "Verify installation, wiring, and calibration records before assigning a specific cause.",
+    "requires_human_review": true,
+    "review_notes": "The offset is established, but the report does not distinguish reference, installation, or instrument causes.",
+    "scenario_family_id": "SF-TEMP-CAL-UNKNOWN-03",
+    "severity": "medium",
+    "urgency": "within_24_hours"
+  },
+  "input": {
+    "incident_id": "INC-0003",
+    "report": "Temperature sensor TS-311 reads 5 C below two independent reference probes. The sensor was replaced last month, and the report contains no calibration history or installation measurements."
+  }
+}

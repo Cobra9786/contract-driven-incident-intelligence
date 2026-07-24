@@ -1,0 +1,24 @@
+{
+  "contract_fingerprint": "76c8d3f26fbcdb85037a38ede9019bb9df02b1c47646bb366e26b868b2497a22",
+  "expected_model_output": {
+    "abstain": false,
+    "component": "temperature_sensor",
+    "confidence": 0.93,
+    "evidence": [
+      "gradually shifted high over six weekly checks",
+      "moving from 1 C to 6 C above the certified reference"
+    ],
+    "failure_mode": "calibration_drift",
+    "probable_cause": "thermal_aging",
+    "recommended_action": "Schedule recalibration and evaluate replacement if the offset returns after calibration.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-TEMP-CAL-AGING-02",
+    "severity": "low",
+    "urgency": "routine"
+  },
+  "input": {
+    "incident_id": "INC-0002",
+    "report": "Oven temperature sensor TS-204 has gradually shifted high over six weekly checks, moving from 1 C to 6 C above the certified reference while the process remained stable."
+  }
+}

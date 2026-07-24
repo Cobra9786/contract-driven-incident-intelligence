@@ -1,0 +1,8 @@
+{
+  "exact_duplicate_groups": [],
+  "metric": "token_jaccard",
+  "near_duplicate_pairs": [],
+  "passed": true,
+  "reports_below_minimum_tokens": [],
+  "threshold": 0.82
+}

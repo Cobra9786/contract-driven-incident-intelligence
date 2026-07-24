@@ -1,0 +1,24 @@
+{
+  "contract_fingerprint": "76c8d3f26fbcdb85037a38ede9019bb9df02b1c47646bb366e26b868b2497a22",
+  "expected_model_output": {
+    "abstain": false,
+    "component": "temperature_sensor",
+    "confidence": 0.98,
+    "evidence": [
+      "dropped to no-data for two to five seconds whenever the cabinet door was moved",
+      "Reseating the terminal connector temporarily restored a stable signal"
+    ],
+    "failure_mode": "intermittent_signal",
+    "probable_cause": "loose_signal_connector",
+    "recommended_action": "Isolate the channel, replace or secure the connector, and perform a movement test before return to service.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-TEMP-INT-CONN-01",
+    "severity": "high",
+    "urgency": "within_24_hours"
+  },
+  "input": {
+    "incident_id": "INC-0004",
+    "report": "Temperature sensor TS-118 dropped to no-data for two to five seconds whenever the cabinet door was moved. Reseating the terminal connector temporarily restored a stable signal."
+  }
+}

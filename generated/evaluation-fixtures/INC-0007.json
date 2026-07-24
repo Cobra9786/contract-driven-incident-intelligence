@@ -1,0 +1,24 @@
+{
+  "contract_fingerprint": "76c8d3f26fbcdb85037a38ede9019bb9df02b1c47646bb366e26b868b2497a22",
+  "expected_model_output": {
+    "abstain": false,
+    "component": "pressure_sensor",
+    "confidence": 0.98,
+    "evidence": [
+      "pressure sensor PS-101 continued to report 14 psi",
+      "Repeating the zero check produced the same reading"
+    ],
+    "failure_mode": "offset_drift",
+    "probable_cause": "zero_reference_shift",
+    "recommended_action": "Remove PS-101 from service and perform a documented zero and span calibration.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-PRESS-OFF-ZERO-01",
+    "severity": "medium",
+    "urgency": "within_24_hours"
+  },
+  "input": {
+    "incident_id": "INC-0007",
+    "report": "With the impulse line vented to atmosphere, pressure sensor PS-101 continued to report 14 psi. Repeating the zero check produced the same reading."
+  }
+}

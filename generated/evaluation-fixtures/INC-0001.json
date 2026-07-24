@@ -1,0 +1,24 @@
+{
+  "contract_fingerprint": "76c8d3f26fbcdb85037a38ede9019bb9df02b1c47646bb366e26b868b2497a22",
+  "expected_model_output": {
+    "abstain": false,
+    "component": "temperature_sensor",
+    "confidence": 0.97,
+    "evidence": [
+      "temperature sensor TS-101 read 8 C above the calibrated handheld reference",
+      "across three stable checkpoints"
+    ],
+    "failure_mode": "calibration_drift",
+    "probable_cause": "instrument_calibration_drift",
+    "recommended_action": "Remove TS-101 from control duty and perform a documented multi-point recalibration.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-TEMP-CAL-REF-01",
+    "severity": "medium",
+    "urgency": "within_24_hours"
+  },
+  "input": {
+    "incident_id": "INC-0001",
+    "report": "During the morning verification, temperature sensor TS-101 read 8 C above the calibrated handheld reference across three stable checkpoints. Wiring inspection found no looseness or damage."
+  }
+}

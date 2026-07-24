@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "held_out_test": 2,
+    "train": 8,
+    "validation": 2
+  },
+  "cross_split_family_leaks": 0,
+  "dataset_version": "2.0.0",
+  "family_to_split": {
+    "SF-PRESS-LOSS-CORR-03": "held_out_test",
+    "SF-PRESS-LOSS-OPEN-01": "held_out_test",
+    "SF-PRESS-LOSS-TX-02": "train",
+    "SF-PRESS-OFF-CAL-03": "train",
+    "SF-PRESS-OFF-DIAPH-02": "validation",
+    "SF-PRESS-OFF-ZERO-01": "train",
+    "SF-TEMP-CAL-AGING-02": "train",
+    "SF-TEMP-CAL-REF-01": "train",
+    "SF-TEMP-CAL-UNKNOWN-03": "train",
+    "SF-TEMP-INT-CABLE-02": "validation",
+    "SF-TEMP-INT-CONN-01": "train",
+    "SF-TEMP-INT-MOIST-03": "train"
+  },
+  "seed": "cdii-v2",
+  "unit": "scenario_family"
+}

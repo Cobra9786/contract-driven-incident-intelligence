@@ -1,0 +1,23 @@
+{
+  "changes": {
+    "added_components": [],
+    "added_failure_modes": [],
+    "baseline_created": false,
+    "dataset_plan_changed": false,
+    "removed_components": [],
+    "removed_failure_modes": [],
+    "version_changes": {}
+  },
+  "required_follow_up": {
+    "corpus_review": false,
+    "dataset_review": false,
+    "model_artifacts": {
+      "lora_adapter_stale": true,
+      "reasons": [
+        "status is not_trained",
+        "contract fingerprint mismatch",
+        "taxonomy fingerprint mismatch"
+      ]
+    }
+  }
+}

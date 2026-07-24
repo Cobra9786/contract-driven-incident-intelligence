@@ -1,0 +1,230 @@
+[
+  {
+    "incident_id": "INC-0001",
+    "scenario_family_id": "SF-TEMP-CAL-REF-01",
+    "report": "During the morning verification, temperature sensor TS-101 read 8 C above the calibrated handheld reference across three stable checkpoints. Wiring inspection found no looseness or damage.",
+    "component": "temperature_sensor",
+    "failure_mode": "calibration_drift",
+    "severity": "medium",
+    "urgency": "within_24_hours",
+    "probable_cause": "instrument_calibration_drift",
+    "evidence": [
+      "temperature sensor TS-101 read 8 C above the calibrated handheld reference",
+      "across three stable checkpoints"
+    ],
+    "recommended_action": "Remove TS-101 from control duty and perform a documented multi-point recalibration.",
+    "confidence": 0.97,
+    "abstain": false,
+    "requires_human_review": false,
+    "review_notes": null
+  },
+  {
+    "incident_id": "INC-0002",
+    "scenario_family_id": "SF-TEMP-CAL-AGING-02",
+    "report": "Oven temperature sensor TS-204 has gradually shifted high over six weekly checks, moving from 1 C to 6 C above the certified reference while the process remained stable.",
+    "component": "temperature_sensor",
+    "failure_mode": "calibration_drift",
+    "severity": "low",
+    "urgency": "routine",
+    "probable_cause": "thermal_aging",
+    "evidence": [
+      "gradually shifted high over six weekly checks",
+      "moving from 1 C to 6 C above the certified reference"
+    ],
+    "recommended_action": "Schedule recalibration and evaluate replacement if the offset returns after calibration.",
+    "confidence": 0.93,
+    "abstain": false,
+    "requires_human_review": false,
+    "review_notes": null
+  },
+  {
+    "incident_id": "INC-0003",
+    "scenario_family_id": "SF-TEMP-CAL-UNKNOWN-03",
+    "report": "Temperature sensor TS-311 reads 5 C below two independent reference probes. The sensor was replaced last month, and the report contains no calibration history or installation measurements.",
+    "component": "temperature_sensor",
+    "failure_mode": "calibration_drift",
+    "severity": "medium",
+    "urgency": "within_24_hours",
+    "probable_cause": "unknown",
+    "evidence": [
+      "reads 5 C below two independent reference probes",
+      "report contains no calibration history or installation measurements"
+    ],
+    "recommended_action": "Verify installation, wiring, and calibration records before assigning a specific cause.",
+    "confidence": 0.78,
+    "abstain": false,
+    "requires_human_review": true,
+    "review_notes": "The offset is established, but the report does not distinguish reference, installation, or instrument causes."
+  },
+  {
+    "incident_id": "INC-0004",
+    "scenario_family_id": "SF-TEMP-INT-CONN-01",
+    "report": "Temperature sensor TS-118 dropped to no-data for two to five seconds whenever the cabinet door was moved. Reseating the terminal connector temporarily restored a stable signal.",
+    "component": "temperature_sensor",
+    "failure_mode": "intermittent_signal",
+    "severity": "high",
+    "urgency": "within_24_hours",
+    "probable_cause": "loose_signal_connector",
+    "evidence": [
+      "dropped to no-data for two to five seconds whenever the cabinet door was moved",
+      "Reseating the terminal connector temporarily restored a stable signal"
+    ],
+    "recommended_action": "Isolate the channel, replace or secure the connector, and perform a movement test before return to service.",
+    "confidence": 0.98,
+    "abstain": false,
+    "requires_human_review": false,
+    "review_notes": null
+  },
+  {
+    "incident_id": "INC-0005",
+    "scenario_family_id": "SF-TEMP-INT-CABLE-02",
+    "report": "The reactor temperature trace shows sharp one-sample spikes during pump vibration. Inspection found abrasion through the outer jacket of the sensor cable near the support clamp.",
+    "component": "temperature_sensor",
+    "failure_mode": "intermittent_signal",
+    "severity": "high",
+    "urgency": "within_24_hours",
+    "probable_cause": "damaged_signal_cable",
+    "evidence": [
+      "sharp one-sample spikes during pump vibration",
+      "abrasion through the outer jacket of the sensor cable near the support clamp"
+    ],
+    "recommended_action": "Replace the damaged cable, correct the clamp support, and verify signal integrity under vibration.",
+    "confidence": 0.96,
+    "abstain": false,
+    "requires_human_review": false,
+    "review_notes": null
+  },
+  {
+    "incident_id": "INC-0006",
+    "scenario_family_id": "SF-TEMP-INT-MOIST-03",
+    "report": "After washdown, temperature sensor TS-509 alternated between valid readings and open-circuit alarms. Moisture droplets were visible inside the junction-box window.",
+    "component": "temperature_sensor",
+    "failure_mode": "intermittent_signal",
+    "severity": "critical",
+    "urgency": "immediate",
+    "probable_cause": "moisture_intrusion",
+    "evidence": [
+      "alternated between valid readings and open-circuit alarms",
+      "Moisture droplets were visible inside the junction-box window"
+    ],
+    "recommended_action": "Remove the channel from automatic control, dry and reseal the junction box, and test insulation before reuse.",
+    "confidence": 0.99,
+    "abstain": false,
+    "requires_human_review": true,
+    "review_notes": "Critical control-channel interruption requires an authorized engineer to approve return to service."
+  },
+  {
+    "incident_id": "INC-0007",
+    "scenario_family_id": "SF-PRESS-OFF-ZERO-01",
+    "report": "With the impulse line vented to atmosphere, pressure sensor PS-101 continued to report 14 psi. Repeating the zero check produced the same reading.",
+    "component": "pressure_sensor",
+    "failure_mode": "offset_drift",
+    "severity": "medium",
+    "urgency": "within_24_hours",
+    "probable_cause": "zero_reference_shift",
+    "evidence": [
+      "pressure sensor PS-101 continued to report 14 psi",
+      "Repeating the zero check produced the same reading"
+    ],
+    "recommended_action": "Remove PS-101 from service and perform a documented zero and span calibration.",
+    "confidence": 0.98,
+    "abstain": false,
+    "requires_human_review": false,
+    "review_notes": null
+  },
+  {
+    "incident_id": "INC-0008",
+    "scenario_family_id": "SF-PRESS-OFF-DIAPH-02",
+    "report": "Pressure sensor PS-220 reads correctly near zero but increasingly low above 180 psi. The unit has exceeded its rated pressure cycle count and fails the upper-span verification.",
+    "component": "pressure_sensor",
+    "failure_mode": "offset_drift",
+    "severity": "high",
+    "urgency": "within_24_hours",
+    "probable_cause": "diaphragm_fatigue",
+    "evidence": [
+      "increasingly low above 180 psi",
+      "exceeded its rated pressure cycle count and fails the upper-span verification"
+    ],
+    "recommended_action": "Replace the transmitter and inspect the process for pressure cycling beyond the design envelope.",
+    "confidence": 0.91,
+    "abstain": false,
+    "requires_human_review": false,
+    "review_notes": null
+  },
+  {
+    "incident_id": "INC-0009",
+    "scenario_family_id": "SF-PRESS-OFF-CAL-03",
+    "report": "Following maintenance, pressure sensor PS-305 reports 12 psi above the test manifold at every calibration point. The work order records a zero adjustment but no completed span check.",
+    "component": "pressure_sensor",
+    "failure_mode": "offset_drift",
+    "severity": "medium",
+    "urgency": "within_24_hours",
+    "probable_cause": "calibration_error",
+    "evidence": [
+      "reports 12 psi above the test manifold at every calibration point",
+      "records a zero adjustment but no completed span check"
+    ],
+    "recommended_action": "Repeat the full zero and span procedure and review the maintenance calibration record.",
+    "confidence": 0.96,
+    "abstain": false,
+    "requires_human_review": false,
+    "review_notes": null
+  },
+  {
+    "incident_id": "INC-0010",
+    "scenario_family_id": "SF-PRESS-LOSS-OPEN-01",
+    "report": "Pressure channel PS-410 changed immediately to no-signal after a cable tray modification. Continuity testing found an open conductor between the marshalling cabinet and transmitter.",
+    "component": "pressure_sensor",
+    "failure_mode": "signal_loss",
+    "severity": "high",
+    "urgency": "within_24_hours",
+    "probable_cause": "open_signal_circuit",
+    "evidence": [
+      "changed immediately to no-signal after a cable tray modification",
+      "Continuity testing found an open conductor"
+    ],
+    "recommended_action": "Repair the open conductor, inspect adjacent tray wiring, and complete a loop check before restoration.",
+    "confidence": 0.99,
+    "abstain": false,
+    "requires_human_review": false,
+    "review_notes": null
+  },
+  {
+    "incident_id": "INC-0011",
+    "scenario_family_id": "SF-PRESS-LOSS-TX-02",
+    "report": "Pressure transmitter PS-512 has supply voltage at its terminals but produces no current-loop output. A known-good simulator confirms the control-system input channel is operational.",
+    "component": "pressure_sensor",
+    "failure_mode": "signal_loss",
+    "severity": "critical",
+    "urgency": "immediate",
+    "probable_cause": "failed_transmitter",
+    "evidence": [
+      "has supply voltage at its terminals but produces no current-loop output",
+      "known-good simulator confirms the control-system input channel is operational"
+    ],
+    "recommended_action": "Transfer control to the approved backup measurement and replace the failed transmitter.",
+    "confidence": 0.99,
+    "abstain": false,
+    "requires_human_review": true,
+    "review_notes": "Critical loss of pressure feedback requires supervised restoration and functional proof testing."
+  },
+  {
+    "incident_id": "INC-0012",
+    "scenario_family_id": "SF-PRESS-LOSS-CORR-03",
+    "report": "Pressure sensor PS-618 lost telemetry during a salt-spray exposure. Green corrosion and wet residue were found on the connector pins when the plug was opened.",
+    "component": "pressure_sensor",
+    "failure_mode": "signal_loss",
+    "severity": "high",
+    "urgency": "within_24_hours",
+    "probable_cause": "connector_corrosion",
+    "evidence": [
+      "lost telemetry during a salt-spray exposure",
+      "Green corrosion and wet residue were found on the connector pins"
+    ],
+    "recommended_action": "Replace the connector, correct environmental sealing, and perform insulation and loop tests.",
+    "confidence": 0.98,
+    "abstain": false,
+    "requires_human_review": false,
+    "review_notes": null
+  }
+]

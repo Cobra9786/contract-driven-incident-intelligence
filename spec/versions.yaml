@@ -1,0 +1,16 @@
+versions:
+  system: 2.0.0
+  taxonomy: 2.0.0
+  annotation_contract: 2.0.0
+  dataset: 2.0.0
+  corpus: 1.0.0
+  prompt: 1.0.0
+  parser: 1.0.0
+  api: 1.0.0
+
+model_artifacts:
+  lora_adapter:
+    status: not_trained
+    version: null
+    based_on_contract_fingerprint: null
+    based_on_taxonomy_fingerprint: null

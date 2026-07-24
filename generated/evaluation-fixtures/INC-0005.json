@@ -1,0 +1,24 @@
+{
+  "contract_fingerprint": "76c8d3f26fbcdb85037a38ede9019bb9df02b1c47646bb366e26b868b2497a22",
+  "expected_model_output": {
+    "abstain": false,
+    "component": "temperature_sensor",
+    "confidence": 0.96,
+    "evidence": [
+      "sharp one-sample spikes during pump vibration",
+      "abrasion through the outer jacket of the sensor cable near the support clamp"
+    ],
+    "failure_mode": "intermittent_signal",
+    "probable_cause": "damaged_signal_cable",
+    "recommended_action": "Replace the damaged cable, correct the clamp support, and verify signal integrity under vibration.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-TEMP-INT-CABLE-02",
+    "severity": "high",
+    "urgency": "within_24_hours"
+  },
+  "input": {
+    "incident_id": "INC-0005",
+    "report": "The reactor temperature trace shows sharp one-sample spikes during pump vibration. Inspection found abrasion through the outer jacket of the sensor cable near the support clamp."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "coverage": {
+    "pressure_sensor": {
+      "offset_drift": {
+        "independent_scenarios": 3,
+        "narrative_variants_per_scenario": 1
+      },
+      "signal_loss": {
+        "independent_scenarios": 3,
+        "narrative_variants_per_scenario": 1
+      }
+    },
+    "temperature_sensor": {
+      "calibration_drift": {
+        "independent_scenarios": 3,
+        "narrative_variants_per_scenario": 1
+      },
+      "intermittent_signal": {
+        "independent_scenarios": 3,
+        "narrative_variants_per_scenario": 1
+      }
+    }
+  },
+  "dataset_plan_fingerprint": "cb100bbe36d47b588d974bf6b0c77a14ecc718623a41ddf4d1251d13cda44e6c",
+  "dataset_version": "2.0.0",
+  "diversity_policy": {
+    "exact_duplicate_normalization": "lowercase_alphanumeric_tokens",
+    "minimum_report_tokens": 10,
+    "near_duplicate_metric": "token_jaccard",
+    "near_duplicate_threshold": 0.82
+  },
+  "split_policy": {
+    "held_out_test": 0.15,
+    "prohibit_family_leakage": true,
+    "seed": "cdii-v2",
+    "train": 0.7,
+    "unit": "scenario_family",
+    "validation": 0.15
+  }
+}

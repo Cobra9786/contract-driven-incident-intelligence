@@ -1,0 +1,88 @@
+{
+  "components": {
+    "pressure_sensor": {
+      "description": "Measures fluid or gas pressure.",
+      "failure_modes": {
+        "offset_drift": {
+          "allowed_severities": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Pressure output has a persistent zero or span offset.",
+          "probable_causes": [
+            "zero_reference_shift",
+            "diaphragm_fatigue",
+            "calibration_error"
+          ]
+        },
+        "signal_loss": {
+          "allowed_severities": [
+            "medium",
+            "high",
+            "critical"
+          ],
+          "description": "Pressure telemetry is absent or unusable.",
+          "probable_causes": [
+            "open_signal_circuit",
+            "failed_transmitter",
+            "connector_corrosion"
+          ]
+        }
+      }
+    },
+    "temperature_sensor": {
+      "description": "Measures process or equipment temperature.",
+      "failure_modes": {
+        "calibration_drift": {
+          "allowed_severities": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Sensor output has a stable offset from a trusted reference.",
+          "probable_causes": [
+            "instrument_calibration_drift",
+            "reference_offset",
+            "thermal_aging"
+          ]
+        },
+        "intermittent_signal": {
+          "allowed_severities": [
+            "medium",
+            "high",
+            "critical"
+          ],
+          "description": "Sensor output drops, spikes, or reconnects unpredictably.",
+          "probable_causes": [
+            "loose_signal_connector",
+            "damaged_signal_cable",
+            "moisture_intrusion"
+          ]
+        }
+      }
+    }
+  },
+  "reserved_values": {
+    "probable_cause": [
+      "unknown"
+    ]
+  },
+  "severity": {
+    "values": [
+      "low",
+      "medium",
+      "high",
+      "critical"
+    ]
+  },
+  "taxonomy_fingerprint": "bf58dfdfdcf3fef4dc337b322ede4b15ecdb3df25894d853d5f9daaf71cf6a25",
+  "taxonomy_version": "2.0.0",
+  "urgency": {
+    "values": [
+      "routine",
+      "within_24_hours",
+      "immediate"
+    ]
+  }
+}

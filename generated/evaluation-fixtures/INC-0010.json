@@ -1,0 +1,24 @@
+{
+  "contract_fingerprint": "76c8d3f26fbcdb85037a38ede9019bb9df02b1c47646bb366e26b868b2497a22",
+  "expected_model_output": {
+    "abstain": false,
+    "component": "pressure_sensor",
+    "confidence": 0.99,
+    "evidence": [
+      "changed immediately to no-signal after a cable tray modification",
+      "Continuity testing found an open conductor"
+    ],
+    "failure_mode": "signal_loss",
+    "probable_cause": "open_signal_circuit",
+    "recommended_action": "Repair the open conductor, inspect adjacent tray wiring, and complete a loop check before restoration.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-PRESS-LOSS-OPEN-01",
+    "severity": "high",
+    "urgency": "within_24_hours"
+  },
+  "input": {
+    "incident_id": "INC-0010",
+    "report": "Pressure channel PS-410 changed immediately to no-signal after a cable tray modification. Continuity testing found an open conductor between the marshalling cabinet and transmitter."
+  }
+}
