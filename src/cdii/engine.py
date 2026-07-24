@@ -20,6 +20,17 @@ class PropagationError(RuntimeError):
     pass
 
 
+SCENARIO_FAMILY_ID_PATTERN = re.compile(r"^SF-[A-Z0-9-]+$")
+ALLOWED_SPLITS = ("train", "validation", "held_out_test")
+ALLOWED_FAMILY_STATUSES = {"approved", "needs_human_review"}
+ALLOWED_GROUPING_BASIS_TYPES = {
+    "independent_scenario",
+    "common_diagnostic_scenario",
+    "shared_source_event",
+    "synthetic_variant_group",
+}
+
+
 @dataclass(frozen=True)
 class PropagationSummary:
     incidents: int
@@ -96,15 +107,19 @@ def _validate_specs(specs: dict[str, Any]) -> None:
         errors.append("taxonomy.yaml must define components")
     if not contract.get("fields"):
         errors.append("annotation-contract.yaml must define fields")
-    if dataset.get("split_policy", {}).get("unit") != "scenario_family":
+    split_policy = dataset.get("split_policy", {})
+    if split_policy.get("unit") != "scenario_family":
         errors.append("dataset split unit must be scenario_family")
-    ratios = [
-        dataset.get("split_policy", {}).get("train", 0),
-        dataset.get("split_policy", {}).get("validation", 0),
-        dataset.get("split_policy", {}).get("held_out_test", 0),
-    ]
-    if not math.isclose(sum(ratios), 1.0, abs_tol=1e-9):
-        errors.append(f"split ratios must sum to 1.0, got {sum(ratios)}")
+    if split_policy.get("assignment_source") != "ground_truth/scenario-families.yaml":
+        errors.append(
+            "dataset split assignment_source must be ground_truth/scenario-families.yaml"
+        )
+    ratios = split_policy.get("target_ratios", {})
+    ratio_values = [ratios.get(name, 0) for name in ALLOWED_SPLITS]
+    if not math.isclose(sum(ratio_values), 1.0, abs_tol=1e-9):
+        errors.append(f"split target ratios must sum to 1.0, got {sum(ratio_values)}")
+    if split_policy.get("immutable_after_approval") is not True:
+        errors.append("approved scenario-family split assignments must be immutable")
     if not versions.get("versions"):
         errors.append("versions.yaml must define compatibility versions")
     if not corpus.get("required_sections"):
@@ -346,6 +361,139 @@ def _generate_models_text(specs: dict[str, Any], contract_fp: str) -> str:
     return "\n".join(lines)
 
 
+def _load_scenario_families(root: Path) -> tuple[str, dict[str, dict[str, Any]]]:
+    path = root / "ground_truth/scenario-families.yaml"
+    document = _read_yaml(path)
+    registry_version = document.get("registry_version")
+    families = document.get("scenario_families")
+    if not isinstance(registry_version, str) or not registry_version.strip():
+        raise PropagationError(
+            "ground_truth/scenario-families.yaml must define registry_version"
+        )
+    if not isinstance(families, dict):
+        raise PropagationError(
+            "ground_truth/scenario-families.yaml must define scenario_families as a mapping"
+        )
+    return registry_version, families
+
+
+def _previous_family_to_split(root: Path) -> dict[str, str]:
+    path = root / "generated/splits/split-manifest.json"
+    if not path.exists():
+        return {}
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise PropagationError(f"invalid existing split manifest: {path}") from exc
+    mapping = manifest.get("family_to_split", {})
+    if not isinstance(mapping, dict):
+        raise PropagationError(f"invalid family_to_split mapping in {path}")
+    return {str(family): str(split) for family, split in mapping.items()}
+
+
+def _validate_scenario_families(
+    families: dict[str, dict[str, Any]],
+    incidents: list[dict[str, Any]],
+    taxonomy: dict[str, Any],
+    previous_assignments: dict[str, str],
+) -> list[str]:
+    errors: list[str] = []
+    human_review: list[str] = []
+    valid_combinations = set(_taxonomy_combinations(taxonomy))
+
+    for family_id, family in sorted(families.items()):
+        if (
+            not isinstance(family_id, str)
+            or not SCENARIO_FAMILY_ID_PATTERN.fullmatch(family_id)
+        ):
+            errors.append(f"invalid scenario family id: {family_id!r}")
+            continue
+        if not isinstance(family, dict):
+            errors.append(f"{family_id}: registry entry must be a mapping")
+            continue
+
+        component = family.get("component")
+        failure_mode = family.get("failure_mode")
+        if (component, failure_mode) not in valid_combinations:
+            errors.append(
+                f"{family_id}: unknown taxonomy relationship {component!r}/{failure_mode!r}"
+            )
+
+        summary = family.get("summary")
+        if not isinstance(summary, str) or len(summary.strip()) < 10:
+            errors.append(f"{family_id}: summary must be a meaningful non-blank string")
+
+        grouping_basis = family.get("grouping_basis")
+        if not isinstance(grouping_basis, dict):
+            errors.append(f"{family_id}: grouping_basis must be a mapping")
+        else:
+            basis_type = grouping_basis.get("type")
+            if basis_type not in ALLOWED_GROUPING_BASIS_TYPES:
+                errors.append(
+                    f"{family_id}: unsupported grouping_basis.type {basis_type!r}"
+                )
+            notes = grouping_basis.get("notes")
+            if not isinstance(notes, str) or not notes.strip():
+                errors.append(f"{family_id}: grouping_basis.notes must be non-blank")
+
+        split_name = family.get("split")
+        if split_name not in ALLOWED_SPLITS:
+            errors.append(f"{family_id}: invalid split {split_name!r}")
+
+        status = family.get("status")
+        if status not in ALLOWED_FAMILY_STATUSES:
+            errors.append(f"{family_id}: invalid status {status!r}")
+        elif status == "needs_human_review":
+            human_review.append(f"scenario family: {family_id}")
+
+        previous_split = previous_assignments.get(family_id)
+        if (
+            previous_split is not None
+            and status == "approved"
+            and split_name in ALLOWED_SPLITS
+            and split_name != previous_split
+        ):
+            errors.append(
+                f"{family_id}: approved split assignment is immutable "
+                f"({previous_split} -> {split_name}); use an explicit split migration"
+            )
+
+    incident_family_ids = {
+        incident.get("scenario_family_id")
+        for incident in incidents
+        if isinstance(incident.get("scenario_family_id"), str)
+    }
+    registry_family_ids = set(families)
+
+    missing = sorted(incident_family_ids - registry_family_ids)
+    if missing:
+        errors.append(f"incidents reference unregistered scenario families: {missing}")
+
+    orphaned = sorted(registry_family_ids - incident_family_ids)
+    if orphaned:
+        errors.append(f"scenario-family registry entries have no incidents: {orphaned}")
+
+    for incident in incidents:
+        family_id = incident.get("scenario_family_id")
+        family = families.get(family_id)
+        if not isinstance(family, dict):
+            continue
+        if incident.get("component") != family.get("component"):
+            errors.append(
+                f"{incident.get('incident_id')}: component does not match {family_id}"
+            )
+        if incident.get("failure_mode") != family.get("failure_mode"):
+            errors.append(
+                f"{incident.get('incident_id')}: failure_mode does not match {family_id}"
+            )
+
+    if errors:
+        raise PropagationError(
+            "scenario-family registry validation failed:\n- " + "\n- ".join(errors)
+        )
+    return human_review
+
+
 def _load_incidents(root: Path) -> list[dict[str, Any]]:
     path = root / "ground_truth/incidents.json"
     try:
@@ -470,47 +618,23 @@ def _coverage_report(
     return {"matrix": matrix, "errors": errors, "passed": not errors}
 
 
-def _largest_remainder_counts(total: int, ratios: dict[str, float]) -> dict[str, int]:
-    raw = {name: total * ratio for name, ratio in ratios.items()}
-    counts = {name: math.floor(value) for name, value in raw.items()}
-    remaining = total - sum(counts.values())
-    order = sorted(ratios, key=lambda name: (raw[name] - counts[name], name), reverse=True)
-    for name in order[:remaining]:
-        counts[name] += 1
-    return counts
-
-
 def _build_splits(
-    incidents: list[dict[str, Any]], dataset_spec: dict[str, Any]
+    incidents: list[dict[str, Any]], scenario_families: dict[str, dict[str, Any]]
 ) -> tuple[dict[str, list[dict[str, Any]]], dict[str, str]]:
-    policy = dataset_spec["split_policy"]
-    seed = str(policy["seed"])
     by_family: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for incident in incidents:
         by_family[incident["scenario_family_id"]].append(incident)
 
-    families = sorted(
-        by_family,
-        key=lambda family: hashlib.sha256(f"{seed}:{family}".encode()).hexdigest(),
-    )
-    ratios = {
-        "train": float(policy["train"]),
-        "validation": float(policy["validation"]),
-        "held_out_test": float(policy["held_out_test"]),
+    family_to_split = {
+        family_id: str(scenario_families[family_id]["split"])
+        for family_id in sorted(by_family)
     }
-    counts = _largest_remainder_counts(len(families), ratios)
-
-    family_to_split: dict[str, str] = {}
-    cursor = 0
-    for split_name in ("train", "validation", "held_out_test"):
-        for family in families[cursor : cursor + counts[split_name]]:
-            family_to_split[family] = split_name
-        cursor += counts[split_name]
-
-    splits: dict[str, list[dict[str, Any]]] = {name: [] for name in ratios}
-    for family, family_incidents in by_family.items():
-        split_name = family_to_split[family]
-        splits[split_name].extend(sorted(family_incidents, key=lambda item: item["incident_id"]))
+    splits: dict[str, list[dict[str, Any]]] = {name: [] for name in ALLOWED_SPLITS}
+    for family_id, family_incidents in sorted(by_family.items()):
+        split_name = family_to_split[family_id]
+        splits[split_name].extend(
+            sorted(family_incidents, key=lambda item: item["incident_id"])
+        )
 
     return splits, family_to_split
 
@@ -861,20 +985,43 @@ def _write_split_artifacts(
     splits: dict[str, list[dict[str, Any]]],
     family_to_split: dict[str, str],
     dataset_spec: dict[str, Any],
+    registry_version: str,
+    registry_sha256: str,
 ) -> None:
     output = root / "generated/splits"
     if output.exists():
         shutil.rmtree(output)
     for split_name, records in splits.items():
         _write_json(output / f"{split_name}.json", records)
+
+    record_counts = {name: len(records) for name, records in splits.items()}
+    family_counts = {
+        name: sum(1 for split in family_to_split.values() if split == name)
+        for name in ALLOWED_SPLITS
+    }
+    record_total = sum(record_counts.values())
+    family_total = sum(family_counts.values())
+
     _write_json(
         output / "split-manifest.json",
         {
             "dataset_version": dataset_spec["dataset_version"],
             "unit": dataset_spec["split_policy"]["unit"],
-            "seed": dataset_spec["split_policy"]["seed"],
+            "assignment_source": dataset_spec["split_policy"]["assignment_source"],
+            "registry_version": registry_version,
+            "registry_sha256": registry_sha256,
+            "target_ratios": dataset_spec["split_policy"]["target_ratios"],
             "family_to_split": dict(sorted(family_to_split.items())),
-            "counts": {name: len(records) for name, records in splits.items()},
+            "counts": record_counts,
+            "family_counts": family_counts,
+            "actual_record_ratios": {
+                name: round(count / record_total, 6) if record_total else 0.0
+                for name, count in record_counts.items()
+            },
+            "actual_family_ratios": {
+                name: round(count / family_total, 6) if family_total else 0.0
+                for name, count in family_counts.items()
+            },
             "cross_split_family_leaks": 0,
         },
     )
@@ -935,6 +1082,13 @@ def propagate(root: Path) -> PropagationSummary:
         specs["taxonomy"],
         bool(specs["system"]["policies"]["require_evidence_from_report"]),
     )
+    registry_version, scenario_families = _load_scenario_families(root)
+    scenario_family_human_review = _validate_scenario_families(
+        scenario_families,
+        incidents,
+        specs["taxonomy"],
+        _previous_family_to_split(root),
+    )
 
     coverage = _coverage_report(incidents, specs["dataset"])
     _write_json(generated / "coverage-report.json", coverage)
@@ -953,9 +1107,17 @@ def propagate(root: Path) -> PropagationSummary:
             problems.append(f"reports below minimum tokens: {diversity['reports_below_minimum_tokens']}")
         raise PropagationError("dataset diversity validation failed:\n- " + "\n- ".join(problems))
 
-    splits, family_to_split = _build_splits(incidents, specs["dataset"])
+    splits, family_to_split = _build_splits(incidents, scenario_families)
     _validate_no_family_leakage(splits)
-    _write_split_artifacts(root, splits, family_to_split, specs["dataset"])
+    registry_path = root / "ground_truth/scenario-families.yaml"
+    _write_split_artifacts(
+        root,
+        splits,
+        family_to_split,
+        specs["dataset"],
+        registry_version,
+        _file_hash(registry_path),
+    )
 
     scenario_report_count = _generate_scenario_reports(root, incidents, specs["taxonomy"])
     corpus_docs, corpus_human_review = _ensure_and_validate_corpus(root, specs)
@@ -991,7 +1153,7 @@ def propagate(root: Path) -> PropagationSummary:
     _write_text(generated / "change-impact-report.md", _change_impact_markdown(impact))
     _write_json(previous_snapshot_path, current_snapshot)
 
-    human_review = list(corpus_human_review)
+    human_review = list(scenario_family_human_review) + list(corpus_human_review)
     if impact["required_follow_up"]["model_artifacts"]["lora_adapter_stale"]:
         human_review.append("LoRA adapter is stale or not yet trained")
 

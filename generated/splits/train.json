@@ -1,20 +1,58 @@
 [
   {
     "abstain": false,
-    "component": "temperature_sensor",
-    "confidence": 0.97,
+    "component": "pressure_sensor",
+    "confidence": 0.99,
     "evidence": [
-      "temperature sensor TS-101 read 8 C above the calibrated handheld reference",
-      "across three stable checkpoints"
+      "has supply voltage at its terminals but produces no current-loop output",
+      "known-good simulator confirms the control-system input channel is operational"
     ],
-    "failure_mode": "calibration_drift",
-    "incident_id": "INC-0001",
-    "probable_cause": "instrument_calibration_drift",
-    "recommended_action": "Remove TS-101 from control duty and perform a documented multi-point recalibration.",
-    "report": "During the morning verification, temperature sensor TS-101 read 8 C above the calibrated handheld reference across three stable checkpoints. Wiring inspection found no looseness or damage.",
+    "failure_mode": "signal_loss",
+    "incident_id": "INC-0011",
+    "probable_cause": "failed_transmitter",
+    "recommended_action": "Transfer control to the approved backup measurement and replace the failed transmitter.",
+    "report": "Pressure transmitter PS-512 has supply voltage at its terminals but produces no current-loop output. A known-good simulator confirms the control-system input channel is operational.",
+    "requires_human_review": true,
+    "review_notes": "Critical loss of pressure feedback requires supervised restoration and functional proof testing.",
+    "scenario_family_id": "SF-PRESS-LOSS-TX-02",
+    "severity": "critical",
+    "urgency": "immediate"
+  },
+  {
+    "abstain": false,
+    "component": "pressure_sensor",
+    "confidence": 0.96,
+    "evidence": [
+      "reports 12 psi above the test manifold at every calibration point",
+      "records a zero adjustment but no completed span check"
+    ],
+    "failure_mode": "offset_drift",
+    "incident_id": "INC-0009",
+    "probable_cause": "calibration_error",
+    "recommended_action": "Repeat the full zero and span procedure and review the maintenance calibration record.",
+    "report": "Following maintenance, pressure sensor PS-305 reports 12 psi above the test manifold at every calibration point. The work order records a zero adjustment but no completed span check.",
     "requires_human_review": false,
     "review_notes": null,
-    "scenario_family_id": "SF-TEMP-CAL-REF-01",
+    "scenario_family_id": "SF-PRESS-OFF-CAL-03",
+    "severity": "medium",
+    "urgency": "within_24_hours"
+  },
+  {
+    "abstain": false,
+    "component": "pressure_sensor",
+    "confidence": 0.98,
+    "evidence": [
+      "pressure sensor PS-101 continued to report 14 psi",
+      "Repeating the zero check produced the same reading"
+    ],
+    "failure_mode": "offset_drift",
+    "incident_id": "INC-0007",
+    "probable_cause": "zero_reference_shift",
+    "recommended_action": "Remove PS-101 from service and perform a documented zero and span calibration.",
+    "report": "With the impulse line vented to atmosphere, pressure sensor PS-101 continued to report 14 psi. Repeating the zero check produced the same reading.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-PRESS-OFF-ZERO-01",
     "severity": "medium",
     "urgency": "within_24_hours"
   },
@@ -36,6 +74,25 @@
     "scenario_family_id": "SF-TEMP-CAL-AGING-02",
     "severity": "low",
     "urgency": "routine"
+  },
+  {
+    "abstain": false,
+    "component": "temperature_sensor",
+    "confidence": 0.97,
+    "evidence": [
+      "temperature sensor TS-101 read 8 C above the calibrated handheld reference",
+      "across three stable checkpoints"
+    ],
+    "failure_mode": "calibration_drift",
+    "incident_id": "INC-0001",
+    "probable_cause": "instrument_calibration_drift",
+    "recommended_action": "Remove TS-101 from control duty and perform a documented multi-point recalibration.",
+    "report": "During the morning verification, temperature sensor TS-101 read 8 C above the calibrated handheld reference across three stable checkpoints. Wiring inspection found no looseness or damage.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-TEMP-CAL-REF-01",
+    "severity": "medium",
+    "urgency": "within_24_hours"
   },
   {
     "abstain": false,
@@ -91,63 +148,6 @@
     "requires_human_review": true,
     "review_notes": "Critical control-channel interruption requires an authorized engineer to approve return to service.",
     "scenario_family_id": "SF-TEMP-INT-MOIST-03",
-    "severity": "critical",
-    "urgency": "immediate"
-  },
-  {
-    "abstain": false,
-    "component": "pressure_sensor",
-    "confidence": 0.98,
-    "evidence": [
-      "pressure sensor PS-101 continued to report 14 psi",
-      "Repeating the zero check produced the same reading"
-    ],
-    "failure_mode": "offset_drift",
-    "incident_id": "INC-0007",
-    "probable_cause": "zero_reference_shift",
-    "recommended_action": "Remove PS-101 from service and perform a documented zero and span calibration.",
-    "report": "With the impulse line vented to atmosphere, pressure sensor PS-101 continued to report 14 psi. Repeating the zero check produced the same reading.",
-    "requires_human_review": false,
-    "review_notes": null,
-    "scenario_family_id": "SF-PRESS-OFF-ZERO-01",
-    "severity": "medium",
-    "urgency": "within_24_hours"
-  },
-  {
-    "abstain": false,
-    "component": "pressure_sensor",
-    "confidence": 0.96,
-    "evidence": [
-      "reports 12 psi above the test manifold at every calibration point",
-      "records a zero adjustment but no completed span check"
-    ],
-    "failure_mode": "offset_drift",
-    "incident_id": "INC-0009",
-    "probable_cause": "calibration_error",
-    "recommended_action": "Repeat the full zero and span procedure and review the maintenance calibration record.",
-    "report": "Following maintenance, pressure sensor PS-305 reports 12 psi above the test manifold at every calibration point. The work order records a zero adjustment but no completed span check.",
-    "requires_human_review": false,
-    "review_notes": null,
-    "scenario_family_id": "SF-PRESS-OFF-CAL-03",
-    "severity": "medium",
-    "urgency": "within_24_hours"
-  },
-  {
-    "abstain": false,
-    "component": "pressure_sensor",
-    "confidence": 0.99,
-    "evidence": [
-      "has supply voltage at its terminals but produces no current-loop output",
-      "known-good simulator confirms the control-system input channel is operational"
-    ],
-    "failure_mode": "signal_loss",
-    "incident_id": "INC-0011",
-    "probable_cause": "failed_transmitter",
-    "recommended_action": "Transfer control to the approved backup measurement and replace the failed transmitter.",
-    "report": "Pressure transmitter PS-512 has supply voltage at its terminals but produces no current-loop output. A known-good simulator confirms the control-system input channel is operational.",
-    "requires_human_review": true,
-    "review_notes": "Critical loss of pressure feedback requires supervised restoration and functional proof testing.",
-    "scenario_family_id": "SF-PRESS-LOSS-TX-02",
     "severity": "critical",
     "urgency": "immediate"
   }

@@ -20,6 +20,8 @@ def test_split_counts_are_8_2_2(project_root):
         "train": 8,
         "validation": 2,
     }
+    assert manifest["family_counts"] == manifest["counts"]
+    assert manifest["assignment_source"] == "ground_truth/scenario-families.yaml"
 
 
 def test_diversity_report_passes(project_root):

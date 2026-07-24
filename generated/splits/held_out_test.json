@@ -2,25 +2,6 @@
   {
     "abstain": false,
     "component": "pressure_sensor",
-    "confidence": 0.99,
-    "evidence": [
-      "changed immediately to no-signal after a cable tray modification",
-      "Continuity testing found an open conductor"
-    ],
-    "failure_mode": "signal_loss",
-    "incident_id": "INC-0010",
-    "probable_cause": "open_signal_circuit",
-    "recommended_action": "Repair the open conductor, inspect adjacent tray wiring, and complete a loop check before restoration.",
-    "report": "Pressure channel PS-410 changed immediately to no-signal after a cable tray modification. Continuity testing found an open conductor between the marshalling cabinet and transmitter.",
-    "requires_human_review": false,
-    "review_notes": null,
-    "scenario_family_id": "SF-PRESS-LOSS-OPEN-01",
-    "severity": "high",
-    "urgency": "within_24_hours"
-  },
-  {
-    "abstain": false,
-    "component": "pressure_sensor",
     "confidence": 0.98,
     "evidence": [
       "lost telemetry during a salt-spray exposure",
@@ -34,6 +15,25 @@
     "requires_human_review": false,
     "review_notes": null,
     "scenario_family_id": "SF-PRESS-LOSS-CORR-03",
+    "severity": "high",
+    "urgency": "within_24_hours"
+  },
+  {
+    "abstain": false,
+    "component": "pressure_sensor",
+    "confidence": 0.99,
+    "evidence": [
+      "changed immediately to no-signal after a cable tray modification",
+      "Continuity testing found an open conductor"
+    ],
+    "failure_mode": "signal_loss",
+    "incident_id": "INC-0010",
+    "probable_cause": "open_signal_circuit",
+    "recommended_action": "Repair the open conductor, inspect adjacent tray wiring, and complete a loop check before restoration.",
+    "report": "Pressure channel PS-410 changed immediately to no-signal after a cable tray modification. Continuity testing found an open conductor between the marshalling cabinet and transmitter.",
+    "requires_human_review": false,
+    "review_notes": null,
+    "scenario_family_id": "SF-PRESS-LOSS-OPEN-01",
     "severity": "high",
     "urgency": "within_24_hours"
   }

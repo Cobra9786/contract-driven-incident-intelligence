@@ -21,7 +21,7 @@
       }
     }
   },
-  "dataset_plan_fingerprint": "cb100bbe36d47b588d974bf6b0c77a14ecc718623a41ddf4d1251d13cda44e6c",
+  "dataset_plan_fingerprint": "8e8df7eedebb3f74f3af6a734514b6c073b6e3fe25806604eee64aaae797147a",
   "dataset_version": "2.0.0",
   "diversity_policy": {
     "exact_duplicate_normalization": "lowercase_alphanumeric_tokens",
@@ -30,11 +30,14 @@
     "near_duplicate_threshold": 0.82
   },
   "split_policy": {
-    "held_out_test": 0.15,
+    "assignment_source": "ground_truth/scenario-families.yaml",
+    "immutable_after_approval": true,
     "prohibit_family_leakage": true,
-    "seed": "cdii-v2",
-    "train": 0.7,
-    "unit": "scenario_family",
-    "validation": 0.15
+    "target_ratios": {
+      "held_out_test": 0.15,
+      "train": 0.7,
+      "validation": 0.15
+    },
+    "unit": "scenario_family"
   }
 }
