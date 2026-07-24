@@ -965,20 +965,39 @@ def _change_impact_markdown(impact: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def _artifact_manifest(root: Path, fingerprints: dict[str, str]) -> dict[str, Any]:
+def _artifact_manifest(
+    root: Path,
+    fingerprints: dict[str, str],
+) -> dict[str, Any]:
     generated_root = root / "generated"
-    artifacts = []
-    for path in sorted(generated_root.rglob("*")):
-        if path.is_file() and path.name != "artifact-manifest.json":
-            artifacts.append(
-                {
-                    "path": path.relative_to(root).as_posix(),
-                    "sha256": _file_hash(path),
-                    "bytes": path.stat().st_size,
-                }
-            )
-    return {"spec_fingerprints": fingerprints, "artifacts": artifacts}
+    excluded_roots = {
+        generated_root / "migration",
+    }
 
+    artifacts = []
+
+    for path in sorted(generated_root.rglob("*")):
+        if not path.is_file():
+            continue
+
+        if path.name == "artifact-manifest.json":
+            continue
+
+        if any(path.is_relative_to(excluded) for excluded in excluded_roots):
+            continue
+
+        artifacts.append(
+            {
+                "path": path.relative_to(root).as_posix(),
+                "sha256": _file_hash(path),
+                "bytes": path.stat().st_size,
+            }
+        )
+
+    return {
+        "spec_fingerprints": fingerprints,
+        "artifacts": artifacts,
+    }
 
 def _write_split_artifacts(
     root: Path,
