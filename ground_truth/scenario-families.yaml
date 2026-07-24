@@ -1,0 +1,122 @@
+registry_version: 1.0.0
+
+scenario_families:
+  SF-TEMP-CAL-REF-01:
+    component: temperature_sensor
+    failure_mode: calibration_drift
+    summary: Stable positive temperature offset against a trusted calibrated reference.
+    grouping_basis:
+      type: independent_scenario
+      notes: Distinct multi-point reference-check case; any narrative variants must remain together.
+    split: train
+    status: approved
+
+  SF-TEMP-CAL-AGING-02:
+    component: temperature_sensor
+    failure_mode: calibration_drift
+    summary: Progressive positive temperature drift associated with repeated thermal exposure.
+    grouping_basis:
+      type: independent_scenario
+      notes: Distinct longitudinal aging case; any narrative variants must remain together.
+    split: train
+    status: approved
+
+  SF-TEMP-CAL-UNKNOWN-03:
+    component: temperature_sensor
+    failure_mode: calibration_drift
+    summary: Confirmed temperature offset with insufficient evidence to assign a probable cause.
+    grouping_basis:
+      type: independent_scenario
+      notes: Distinct ambiguity case requiring human review; any narrative variants must remain together.
+    split: train
+    status: approved
+
+  SF-TEMP-INT-CONN-01:
+    component: temperature_sensor
+    failure_mode: intermittent_signal
+    summary: Intermittent temperature telemetry caused by a loose signal connector.
+    grouping_basis:
+      type: independent_scenario
+      notes: Distinct movement-sensitive connector case; any narrative variants must remain together.
+    split: train
+    status: approved
+
+  SF-TEMP-INT-CABLE-02:
+    component: temperature_sensor
+    failure_mode: intermittent_signal
+    summary: Vibration-correlated temperature spikes caused by damaged signal cabling.
+    grouping_basis:
+      type: independent_scenario
+      notes: Distinct cable-abrasion case; any narrative variants must remain together.
+    split: validation
+    status: approved
+
+  SF-TEMP-INT-MOIST-03:
+    component: temperature_sensor
+    failure_mode: intermittent_signal
+    summary: Intermittent temperature telemetry following washdown-related moisture intrusion.
+    grouping_basis:
+      type: independent_scenario
+      notes: Distinct moisture-ingress case; any narrative variants must remain together.
+    split: train
+    status: approved
+
+  SF-PRESS-OFF-ZERO-01:
+    component: pressure_sensor
+    failure_mode: offset_drift
+    summary: Persistent pressure reading above zero while vented to atmosphere.
+    grouping_basis:
+      type: independent_scenario
+      notes: Distinct repeated zero-reference case; any narrative variants must remain together.
+    split: train
+    status: approved
+
+  SF-PRESS-OFF-DIAPH-02:
+    component: pressure_sensor
+    failure_mode: offset_drift
+    summary: Increasing upper-span pressure error associated with diaphragm fatigue.
+    grouping_basis:
+      type: independent_scenario
+      notes: Distinct high-cycle span-degradation case; any narrative variants must remain together.
+    split: validation
+    status: approved
+
+  SF-PRESS-OFF-CAL-03:
+    component: pressure_sensor
+    failure_mode: offset_drift
+    summary: Uniform pressure offset following an incomplete calibration procedure.
+    grouping_basis:
+      type: independent_scenario
+      notes: Distinct post-maintenance calibration case; any narrative variants must remain together.
+    split: train
+    status: approved
+
+  SF-PRESS-LOSS-OPEN-01:
+    component: pressure_sensor
+    failure_mode: signal_loss
+    summary: Complete pressure signal loss caused by an open conductor after cable work.
+    grouping_basis:
+      type: independent_scenario
+      notes: Distinct cable-tray modification case; any narrative variants must remain together.
+    split: held_out_test
+    status: approved
+
+  SF-PRESS-LOSS-TX-02:
+    component: pressure_sensor
+    failure_mode: signal_loss
+    summary: Pressure transmitter has supply voltage but produces no current-loop output.
+    grouping_basis:
+      type: independent_scenario
+      notes: Distinct failed-transmitter case; any narrative variants must remain together.
+    split: train
+    status: approved
+
+  SF-PRESS-LOSS-CORR-03:
+    component: pressure_sensor
+    failure_mode: signal_loss
+    summary: Pressure telemetry loss associated with connector corrosion after salt exposure.
+    grouping_basis:
+      type: independent_scenario
+      notes: Distinct corrosion and environmental-sealing case; any narrative variants must remain together.
+    split: held_out_test
+    status: approved

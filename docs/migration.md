@@ -24,11 +24,12 @@ For each candidate:
 
 1. map component, failure mode, and probable cause to the v2 taxonomy;
 2. rewrite or reject values that do not map cleanly;
-3. assign a defensible scenario-family identity;
-4. check exact and near duplicates;
-5. verify every evidence string occurs in the report;
-6. review the operational recommendation and safety implications;
-7. add the approved record deliberately to `ground_truth/incidents.json`;
-8. run propagation.
+3. assign or reuse a defensible scenario-family identity;
+4. add or review its entry in `ground_truth/scenario-families.yaml`;
+5. check exact and near duplicates;
+6. verify every evidence string occurs in the report;
+7. review the operational recommendation and safety implications;
+8. add the approved record deliberately to `ground_truth/incidents.json`;
+9. run propagation.
 
 Migration is a review process, not a bulk copy.

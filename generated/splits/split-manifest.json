@@ -1,4 +1,15 @@
 {
+  "actual_family_ratios": {
+    "held_out_test": 0.166667,
+    "train": 0.666667,
+    "validation": 0.166667
+  },
+  "actual_record_ratios": {
+    "held_out_test": 0.166667,
+    "train": 0.666667,
+    "validation": 0.166667
+  },
+  "assignment_source": "ground_truth/scenario-families.yaml",
   "counts": {
     "held_out_test": 2,
     "train": 8,
@@ -6,6 +17,11 @@
   },
   "cross_split_family_leaks": 0,
   "dataset_version": "2.0.0",
+  "family_counts": {
+    "held_out_test": 2,
+    "train": 8,
+    "validation": 2
+  },
   "family_to_split": {
     "SF-PRESS-LOSS-CORR-03": "held_out_test",
     "SF-PRESS-LOSS-OPEN-01": "held_out_test",
@@ -20,6 +36,12 @@
     "SF-TEMP-INT-CONN-01": "train",
     "SF-TEMP-INT-MOIST-03": "train"
   },
-  "seed": "cdii-v2",
+  "registry_sha256": "3a6b5ad4250c55ef82b90563e7e228721c77d5845e67be9390299ccd6bf4231a",
+  "registry_version": "1.0.0",
+  "target_ratios": {
+    "held_out_test": 0.15,
+    "train": 0.7,
+    "validation": 0.15
+  },
   "unit": "scenario_family"
 }

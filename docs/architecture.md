@@ -3,9 +3,10 @@
 ## Authority hierarchy
 
 1. `spec/` defines system meaning.
-2. `ground_truth/` and `corpus/` contain deliberate human judgment.
-3. `generated/` contains rebuildable mechanical derivatives.
-4. runtime code consumes generated identities and schema rather than maintaining a private taxonomy.
+2. `ground_truth/scenario-families.yaml` contains reviewed dataset lineage and stable split intent.
+3. `ground_truth/incidents.json` and `corpus/` contain deliberate human judgment.
+4. `generated/` contains rebuildable mechanical derivatives.
+5. runtime code consumes generated identities and schema rather than maintaining a private taxonomy.
 
 ## Canonical specifications
 
@@ -53,3 +54,12 @@ A taxonomy edit is incomplete until:
 ## Provenance
 
 Every major generated artifact includes a specification fingerprint. `generated/artifact-manifest.json` records deterministic SHA-256 hashes so drift is visible in code review and CI.
+
+
+## Scenario-family and split authority
+
+Production engineering logs are not expected to arrive with scenario-family metadata. During dataset curation, related records are assigned a common `scenario_family_id` so cosmetic rewrites, repeated event logs, and records derived from one source cannot cross evaluation boundaries.
+
+`ground_truth/scenario-families.yaml` is human-authored and script-validated. It defines each family's taxonomy relationship, grouping basis, approval status, and permanent split. Approved split assignments are immutable during normal propagation.
+
+`generated/splits/split-manifest.json` is generated only. It records the registry fingerprint, family-to-split mapping, record counts, family counts, target ratios, and leakage result. Adding a family does not recalculate or move existing assignments.
